@@ -285,6 +285,14 @@
         />
       </div>
 
+      <div class="field">
+        <label for="grip">Grip <span class="optional">(Optional)</span></label>
+        <select id="grip" name="grip">
+          <option value="" selected>None / No grip needed</option>
+          <option value="Yonex Wet Super Grip - Rs. 150">Yonex Wet Super Grip - Rs. 150</option>
+        </select>
+      </div>
+
       <button type="submit" class="btn-submit">Send Inquiry via WhatsApp</button>
     </form>
 
@@ -411,6 +419,7 @@
       const brand = brandSelect.value;
       const gutOption = brandGroups[brand]?.select.value || "";
       const tension = document.getElementById("tension").value.trim();
+      const grip = document.getElementById("grip").value;
 
       const lines = [
         "*Badminton Racket Gutting Request*",
@@ -423,6 +432,7 @@
         `Gut Brand: ${brand}`,
         `Gut Option: ${gutOption}`,
         tension ? `Preferred Tension: ${tension} lbs` : null,
+        grip ? `Grip: ${grip}` : null,
         "",
         "Note: Drop will be at the provided pickup point only."
       ].filter((line) => line !== null);

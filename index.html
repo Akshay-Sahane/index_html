@@ -3,91 +3,227 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Badminton Racket Gutting Request</title>
+  <title>Pro Racket Gutting | Badminton Stringing Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
   <style>
     :root {
-      --bg: #f4f7f5;
-      --card: #ffffff;
-      --text: #1b2420;
-      --muted: #5b6962;
-      --border: #d5dfd9;
+      --bg-fallback: #081a12;
+      --card: rgba(255, 255, 255, 0.94);
+      --card-border: rgba(255, 255, 255, 0.55);
+      --text: #132019;
+      --muted: #52635a;
+      --border: #d4e0d9;
+      --input-bg: #ffffff;
       --primary: #14834b;
-      --primary-hover: #0f6b3d;
+      --primary-dark: #0d6639;
+      --accent: #22c55e;
       --notice-bg: #fff8e6;
       --notice-border: #f0cf7b;
       --notice-text: #6b4e09;
-      --radius: 10px;
+      --radius: 12px;
     }
 
     * {
       box-sizing: border-box;
     }
 
+    html,
     body {
+      min-height: 100%;
       margin: 0;
-      padding: 24px 16px;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      padding: 36px 20px;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: var(--text);
       line-height: 1.5;
+      background-color: var(--bg-fallback);
+      background-image:
+        linear-gradient(115deg, rgba(5, 20, 14, 0.86) 0%, rgba(8, 28, 19, 0.68) 52%, rgba(6, 18, 13, 0.82) 100%),
+        url("./bg.jpg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .container {
-      max-width: 520px;
+    .page-shell {
+      width: 100%;
+      max-width: 1120px;
       margin: 0 auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 28px 24px;
-      box-shadow: 0 8px 24px rgba(16, 38, 26, 0.06);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+      gap: 40px;
+      align-items: center;
     }
 
-    h1 {
-      margin: 0 0 6px;
-      font-size: 1.5rem;
+    /* Left hero panel */
+    .hero {
+      color: #f4faf6;
+      padding: 12px 4px;
+      animation: fadeSlideUp 0.55s ease-out both;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      color: #86efac;
+      font-size: 0.78rem;
       font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 10px #4ade80;
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero h1 span {
+      color: #4ade80;
+    }
+
+    .hero-lead {
+      margin: 0 0 28px;
+      max-width: 470px;
+      font-size: 1.04rem;
+      color: rgba(232, 245, 237, 0.86);
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 12px;
+      max-width: 460px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(12, 34, 24, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+    }
+
+    .feature-icon {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(34, 197, 94, 0.18);
+      color: #4ade80;
+      display: grid;
+      place-items: center;
+    }
+
+    .feature-text strong {
+      display: block;
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .feature-text span {
+      display: block;
+      font-size: 0.83rem;
+      color: rgba(226, 240, 232, 0.78);
+    }
+
+    /* Right form card */
+    .container {
+      width: 100%;
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 28px 26px;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.45),
+        0 1px 0 rgba(255, 255, 255, 0.6) inset;
+      animation: fadeSlideUp 0.65s ease-out both;
+    }
+
+    .card-header {
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e5ede8;
+    }
+
+    .card-header h2 {
+      margin: 0 0 4px;
+      font-size: 1.38rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--text);
     }
 
     .subtitle {
-      margin: 0 0 22px;
-      font-size: 0.95rem;
+      margin: 0;
+      font-size: 0.9rem;
       color: var(--muted);
     }
 
     .field {
-      margin-bottom: 16px;
+      margin-bottom: 15px;
     }
 
     label {
       display: block;
       margin-bottom: 6px;
-      font-size: 0.92rem;
-      font-weight: 600;
+      font-size: 0.87rem;
+      font-weight: 700;
+      color: #1c2e24;
     }
 
     .optional {
-      font-weight: 400;
+      font-weight: 500;
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.8rem;
     }
 
     .field-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 15px;
     }
 
     .field-row .field {
       margin-bottom: 0;
       min-width: 0;
-    }
-
-    @media (max-width: 520px) {
-      .field-row {
-        grid-template-columns: 1fr;
-        gap: 16px;
-      }
     }
 
     input[type="text"],
@@ -98,13 +234,19 @@
     textarea {
       width: 100%;
       padding: 10px 12px;
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-family: inherit;
       color: var(--text);
-      background: #fff;
-      border: 1px solid var(--border);
+      background: var(--input-bg);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+    }
+
+    input:hover,
+    select:hover,
+    textarea:hover {
+      border-color: #acc2b6;
     }
 
     input:focus,
@@ -112,7 +254,7 @@
     textarea:focus {
       outline: none;
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(20, 131, 75, 0.14);
+      box-shadow: 0 0 0 3.5px rgba(20, 131, 75, 0.16);
     }
 
     .hidden {
@@ -122,44 +264,58 @@
     .notice {
       margin-top: 8px;
       padding: 10px 12px;
-      border-radius: 8px;
+      border-radius: 10px;
       background: var(--notice-bg);
       border: 1px solid var(--notice-border);
       color: var(--notice-text);
-      font-size: 0.88rem;
+      font-size: 0.84rem;
     }
 
     .btn-submit {
       width: 100%;
-      margin-top: 8px;
-      padding: 12px 16px;
-      font-size: 1rem;
-      font-weight: 600;
-      color: #fff;
-      background: var(--primary);
+      margin-top: 6px;
+      padding: 13px 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      font-family: inherit;
+      color: #ffffff;
+      background: linear-gradient(135deg, #16a34a 0%, #117a43 100%);
       border: none;
       border-radius: var(--radius);
       cursor: pointer;
-      transition: background-color 0.15s ease;
+      box-shadow: 0 10px 22px rgba(20, 131, 75, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
     }
 
     .btn-submit:hover {
-      background: var(--primary-hover);
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+      box-shadow: 0 14px 28px rgba(20, 131, 75, 0.36);
+    }
+
+    .btn-submit:active {
+      transform: translateY(0);
     }
 
     .form-note {
-      margin-top: 18px;
+      margin-top: 16px;
       padding: 12px 14px;
-      background: #f0f5f2;
+      background: #eef5f0;
+      border: 1px solid #d5e6dc;
       border-left: 4px solid var(--primary);
-      border-radius: 6px;
-      font-size: 0.9rem;
-      color: var(--text);
+      border-radius: 10px;
+      font-size: 0.85rem;
+      color: #1f3328;
     }
 
     .form-note strong {
       display: block;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
+      font-size: 0.88rem;
     }
 
     .form-note ul {
@@ -170,141 +326,255 @@
     .form-note li + li {
       margin-top: 4px;
     }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 920px) {
+      body {
+        padding: 24px 16px;
+        background-attachment: scroll;
+      }
+
+      .page-shell {
+        grid-template-columns: 1fr;
+        max-width: 560px;
+        gap: 24px;
+      }
+
+      .hero {
+        text-align: center;
+        padding: 4px 0;
+      }
+
+      .hero-lead {
+        margin: 0 auto 20px;
+      }
+
+      .feature-list {
+        max-width: 100%;
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        padding: 22px 18px;
+        border-radius: 16px;
+      }
+
+      .field-row {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+    }
   </style>
 </head>
 <body>
-  <main class="container">
-    <h1>Badminton Racket Gutting Request</h1>
-    <p class="subtitle">Fill in your details below to send your stringing inquiry on WhatsApp.</p>
-
-    <form id="guttingForm">
-      <div class="field">
-        <label for="name">Name *</label>
-        <input type="text" id="name" name="name" placeholder="Enter your full name" required />
+  <div class="page-shell">
+    <section class="hero" aria-label="Service Overview">
+      <div class="hero-badge">
+        <span class="hero-badge-dot" aria-hidden="true"></span>
+        Badminton Stringing Service
       </div>
+      <h1>Precision Racket Gutting, <span>Court-Ready</span> in 24 Hrs.</h1>
+      <p class="hero-lead">
+        Drop your racket at one of our Kharadi pickup points and get crisp, consistent tension with genuine Yonex, Hundred, or Li-Ning strings.
+      </p>
 
-      <div class="field">
-        <label for="email">Email <span class="optional">(Optional)</span></label>
-        <input type="email" id="email" name="email" placeholder="you@example.com" />
-      </div>
-
-      <div class="field">
-        <label for="pickup">Pickup Point *</label>
-        <select id="pickup" name="pickup" required>
-          <option value="" disabled selected>Select a pickup point</option>
-          <option value="SmashX Badminton Arena">SmashX Badminton Arena</option>
-          <option value="Prime Sports Badminton Club">Prime Sports Badminton Club</option>
-          <option value="Gurukrupa Memories (Behind Rakshak Nagar Bus Stop, Kharadi)">
-            Gurukrupa Memories (Behind Rakshak Nagar Bus Stop, Kharadi)
-          </option>
-          <option value="Other">Other</option>
-        </select>
-
-        <div id="otherPickupBox" class="hidden">
-          <div class="notice">
-            Pickup for "Other" locations may not be available or is only available within a limited radius.
+      <div class="feature-list">
+        <div class="feature-item">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
           </div>
-          <div style="margin-top: 10px;">
-            <label for="otherLocation">Your Area / Location <span class="optional">(Optional)</span></label>
+          <div class="feature-text">
+            <strong>24-Hour Turnaround</strong>
+            <span>Gutting completed within 24 hours of receiving your racket.</span>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+          <div class="feature-text">
+            <strong>Convenient Pickup Points</strong>
+            <span>SmashX Arena, Prime Sports Club &amp; Gurukrupa Memories, Kharadi.</span>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+              <path d="M2 17l10 5 10-5"></path>
+              <path d="M2 12l10 5 10-5"></path>
+            </svg>
+          </div>
+          <div class="feature-text">
+            <strong>Genuine Strings &amp; Grips</strong>
+            <span>Yonex, Hundred &amp; Li-Ning strings starting at Rs. 450, plus optional grips.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="container">
+      <div class="card-header">
+        <h2>Request Racket Gutting</h2>
+        <p class="subtitle">Fill in your preferences below to send an inquiry on WhatsApp.</p>
+      </div>
+
+      <form id="guttingForm">
+        <div class="field">
+          <label for="name">Name *</label>
+          <input type="text" id="name" name="name" placeholder="Enter your full name" required />
+        </div>
+
+        <div class="field">
+          <label for="email">Email <span class="optional">(Optional)</span></label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" />
+        </div>
+
+        <div class="field">
+          <label for="pickup">Pickup Point *</label>
+          <select id="pickup" name="pickup" required>
+            <option value="" disabled selected>Select a pickup point</option>
+            <option value="SmashX Badminton Arena">SmashX Badminton Arena</option>
+            <option value="Prime Sports Badminton Club">Prime Sports Badminton Club</option>
+            <option value="Gurukrupa Memories (Behind Rakshak Nagar Bus Stop, Kharadi)">
+              Gurukrupa Memories (Behind Rakshak Nagar Bus Stop, Kharadi)
+            </option>
+            <option value="Other">Other</option>
+          </select>
+
+          <div id="otherPickupBox" class="hidden">
+            <div class="notice">
+              Pickup for "Other" locations may not be available or is only available within a limited radius.
+            </div>
+            <div style="margin-top: 10px;">
+              <label for="otherLocation">Your Area / Location <span class="optional">(Optional)</span></label>
+              <input
+                type="text"
+                id="otherLocation"
+                name="otherLocation"
+                placeholder="Enter your area or landmark"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="pickupTime">Racket Pickup Date &amp; Time <span class="optional">(Optional)</span></label>
             <input
-              type="text"
-              id="otherLocation"
-              name="otherLocation"
-              placeholder="Enter your area or landmark"
+              type="datetime-local"
+              id="pickupTime"
+              name="pickupTime"
+            />
+          </div>
+          <div class="field">
+            <label for="dropTime">Racket Drop Date &amp; Time <span class="optional">(Optional)</span></label>
+            <input
+              type="datetime-local"
+              id="dropTime"
+              name="dropTime"
             />
           </div>
         </div>
-      </div>
 
-      <div class="field-row">
         <div class="field">
-          <label for="pickupTime">Racket Pickup Date &amp; Time <span class="optional">(Optional)</span></label>
-          <input
-            type="datetime-local"
-            id="pickupTime"
-            name="pickupTime"
-          />
+          <label for="brand">Gut Brand *</label>
+          <select id="brand" name="brand" required>
+            <option value="" disabled selected>Select a gut brand</option>
+            <option value="Yonex">Yonex</option>
+            <option value="Hundred">Hundred</option>
+            <option value="Li-Ning">Li-Ning</option>
+          </select>
         </div>
-        <div class="field">
-          <label for="dropTime">Racket Drop Date &amp; Time <span class="optional">(Optional)</span></label>
-          <input
-            type="datetime-local"
-            id="dropTime"
-            name="dropTime"
-          />
+
+        <div id="yonexGroup" class="field hidden">
+          <label for="yonexGut">Yonex Gut Option *</label>
+          <select id="yonexGut" name="yonexGut">
+            <option value="" disabled selected>Select Yonex gut</option>
+            <option value="BG 6 - Rs. 450">BG 6 - Rs. 450</option>
+            <option value="BG 65 - Rs. 650">BG 65 - Rs. 650</option>
+            <option value="BG 65 Titanium - Rs. 700">BG 65 Titanium - Rs. 700</option>
+            <option value="BG 80 Power - Rs. 900">BG 80 Power - Rs. 900</option>
+          </select>
         </div>
+
+        <div id="hundredGroup" class="field hidden">
+          <label for="hundredGut">Hundred Gut Option *</label>
+          <select id="hundredGut" name="hundredGut">
+            <option value="" disabled selected>Select Hundred gut</option>
+            <option value="Hundred JP58 - Rs. 1050">Hundred JP58 - Rs. 1050</option>
+            <option value="Hundred JP70 - Rs. 900">Hundred JP70 - Rs. 900</option>
+          </select>
+        </div>
+
+        <div id="liningGroup" class="field hidden">
+          <label for="liningGut">Li-Ning Gut Option *</label>
+          <select id="liningGut" name="liningGut">
+            <option value="" disabled selected>Select Li-Ning gut</option>
+            <option value="No. 7 - Rs. 700">No. 7 - Rs. 700</option>
+          </select>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="tension">Tension (lbs) <span class="optional">(Optional)</span></label>
+            <input
+              type="number"
+              id="tension"
+              name="tension"
+              min="16"
+              max="35"
+              placeholder="e.g., 24"
+            />
+          </div>
+
+          <div class="field">
+            <label for="grip">Grip <span class="optional">(Optional)</span></label>
+            <select id="grip" name="grip">
+              <option value="" selected>None / No grip needed</option>
+              <option value="Yonex Wet Super Grip - Rs. 150">Yonex Wet Super Grip - Rs. 150</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.86 11.86 0 0 0 5.77 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.46-8.43zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+          </svg>
+          Send Inquiry via WhatsApp
+        </button>
+      </form>
+
+      <div class="form-note">
+        <strong>Note:</strong>
+        <ul>
+          <li>Racket drop-off will be at the provided pickup point only.</li>
+          <li>Gutting will be done within 24 hours of receiving the racket.</li>
+          <li>Rs. 50 extra for 4-knot stringing.</li>
+        </ul>
       </div>
-
-      <div class="field">
-        <label for="brand">Gut Brand *</label>
-        <select id="brand" name="brand" required>
-          <option value="" disabled selected>Select a gut brand</option>
-          <option value="Yonex">Yonex</option>
-          <option value="Hundred">Hundred</option>
-          <option value="Li-Ning">Li-Ning</option>
-        </select>
-      </div>
-
-      <div id="yonexGroup" class="field hidden">
-        <label for="yonexGut">Yonex Gut Option *</label>
-        <select id="yonexGut" name="yonexGut">
-          <option value="" disabled selected>Select Yonex gut</option>
-          <option value="BG 6 - Rs. 450">BG 6 - Rs. 450</option>
-          <option value="BG 65 - Rs. 650">BG 65 - Rs. 650</option>
-          <option value="BG 65 Titanium - Rs. 700">BG 65 Titanium - Rs. 700</option>
-          <option value="BG 80 Power - Rs. 900">BG 80 Power - Rs. 900</option>
-        </select>
-      </div>
-
-      <div id="hundredGroup" class="field hidden">
-        <label for="hundredGut">Hundred Gut Option *</label>
-        <select id="hundredGut" name="hundredGut">
-          <option value="" disabled selected>Select Hundred gut</option>
-          <option value="Hundred JP58 - Rs. 1050">Hundred JP58 - Rs. 1050</option>
-          <option value="Hundred JP70 - Rs. 900">Hundred JP70 - Rs. 900</option>
-        </select>
-      </div>
-
-      <div id="liningGroup" class="field hidden">
-        <label for="liningGut">Li-Ning Gut Option *</label>
-        <select id="liningGut" name="liningGut">
-          <option value="" disabled selected>Select Li-Ning gut</option>
-          <option value="No. 7 - Rs. 700">No. 7 - Rs. 700</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="tension">Preferred Tension (lbs) <span class="optional">(Optional)</span></label>
-        <input
-          type="number"
-          id="tension"
-          name="tension"
-          min="16"
-          max="35"
-          placeholder="e.g., 24"
-        />
-      </div>
-
-      <div class="field">
-        <label for="grip">Grip <span class="optional">(Optional)</span></label>
-        <select id="grip" name="grip">
-          <option value="" selected>None / No grip needed</option>
-          <option value="Yonex Wet Super Grip - Rs. 150">Yonex Wet Super Grip - Rs. 150</option>
-        </select>
-      </div>
-
-      <button type="submit" class="btn-submit">Send Inquiry via WhatsApp</button>
-    </form>
-
-    <div class="form-note">
-      <strong>Note:</strong>
-      <ul>
-        <li>Racket drop-off will be at the provided pickup point only.</li>
-        <li>Gutting will be done within 24 hours of receiving the racket.</li>
-        <li>Rs. 50 extra for 4-knot stringing.</li>
-      </ul>
-    </div>
-  </main>
+    </main>
+  </div>
 
   <script>
     // Replace with your WhatsApp number including country code (e.g., "919876543210" for India).

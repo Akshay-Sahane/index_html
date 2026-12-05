@@ -1,11 +1,436 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Badminton Racket Gutting Request</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --text: #1b2420;
+      --muted: #5b6962;
+      --border: #d5dfd9;
+      --primary: #14834b;
+      --primary-hover: #0f6b3d;
+      --notice-bg: #fff8e6;
+      --notice-border: #f0cf7b;
+      --notice-text: #6b4e09;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 24px;
+      box-shadow: 0 8px 24px rgba(16, 38, 26, 0.06);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      margin: 0 0 22px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .optional {
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .field-row .field {
+      margin-bottom: 0;
+      min-width: 0;
+    }
+
+    @media (max-width: 520px) {
+      .field-row {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    input[type="datetime-local"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(20, 131, 75, 0.14);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .notice {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--notice-bg);
+      border: 1px solid var(--notice-border);
+      color: var(--notice-text);
+      font-size: 0.88rem;
+    }
+
+    .btn-submit {
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px 16px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      background: var(--primary);
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-submit:hover {
+      background: var(--primary-hover);
+    }
+
+    .form-note {
+      margin-top: 18px;
+      padding: 12px 14px;
+      background: #f0f5f2;
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .form-note strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .form-note ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .form-note li + li {
+      margin-top: 4px;
+    }
+  </style>
 </head>
 <body>
-    <h1>Hi Aditi</h1>
+  <main class="container">
+    <h1>Badminton Racket Gutting Request</h1>
+    <p class="subtitle">Fill in your details below to send your stringing inquiry on WhatsApp.</p>
+
+    <form id="guttingForm">
+      <div class="field">
+        <label for="name">Name *</label>
+        <input type="text" id="name" name="name" placeholder="Enter your full name" required />
+      </div>
+
+      <div class="field">
+        <label for="email">Email <span class="optional">(Optional)</span></label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" />
+      </div>
+
+      <div class="field">
+        <label for="pickup">Pickup Point *</label>
+        <select id="pickup" name="pickup" required>
+          <option value="" disabled selected>Select a pickup point</option>
+          <option value="SmashX Badminton Arena">SmashX Badminton Arena</option>
+          <option value="Prime Sports Badminton Club">Prime Sports Badminton Club</option>
+          <option value="Gurukrupa Memories (Behind Rakshak Nagar Bus Stop, Kharadi)">
+            Gurukrupa Memories (Behind Rakshak Nagar Bus Stop, Kharadi)
+          </option>
+          <option value="Other">Other</option>
+        </select>
+
+        <div id="otherPickupBox" class="hidden">
+          <div class="notice">
+            Pickup for "Other" locations may not be available or is only available within a limited radius.
+          </div>
+          <div style="margin-top: 10px;">
+            <label for="otherLocation">Your Area / Location <span class="optional">(Optional)</span></label>
+            <input
+              type="text"
+              id="otherLocation"
+              name="otherLocation"
+              placeholder="Enter your area or landmark"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="pickupTime">Racket Pickup Date &amp; Time <span class="optional">(Optional)</span></label>
+          <input
+            type="datetime-local"
+            id="pickupTime"
+            name="pickupTime"
+          />
+        </div>
+        <div class="field">
+          <label for="dropTime">Racket Drop Date &amp; Time <span class="optional">(Optional)</span></label>
+          <input
+            type="datetime-local"
+            id="dropTime"
+            name="dropTime"
+          />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="brand">Gut Brand *</label>
+        <select id="brand" name="brand" required>
+          <option value="" disabled selected>Select a gut brand</option>
+          <option value="Yonex">Yonex</option>
+          <option value="Hundred">Hundred</option>
+          <option value="Li-Ning">Li-Ning</option>
+        </select>
+      </div>
+
+      <div id="yonexGroup" class="field hidden">
+        <label for="yonexGut">Yonex Gut Option *</label>
+        <select id="yonexGut" name="yonexGut">
+          <option value="" disabled selected>Select Yonex gut</option>
+          <option value="BG 6 - Rs. 450">BG 6 - Rs. 450</option>
+          <option value="BG 65 - Rs. 650">BG 65 - Rs. 650</option>
+          <option value="BG 65 Titanium - Rs. 700">BG 65 Titanium - Rs. 700</option>
+          <option value="BG 80 Power - Rs. 900">BG 80 Power - Rs. 900</option>
+        </select>
+      </div>
+
+      <div id="hundredGroup" class="field hidden">
+        <label for="hundredGut">Hundred Gut Option *</label>
+        <select id="hundredGut" name="hundredGut">
+          <option value="" disabled selected>Select Hundred gut</option>
+          <option value="Hundred JP58 - Rs. 1050">Hundred JP58 - Rs. 1050</option>
+          <option value="Hundred JP70 - Rs. 900">Hundred JP70 - Rs. 900</option>
+        </select>
+      </div>
+
+      <div id="liningGroup" class="field hidden">
+        <label for="liningGut">Li-Ning Gut Option *</label>
+        <select id="liningGut" name="liningGut">
+          <option value="" disabled selected>Select Li-Ning gut</option>
+          <option value="No. 7 - Rs. 700">No. 7 - Rs. 700</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="tension">Preferred Tension (lbs) <span class="optional">(Optional)</span></label>
+        <input
+          type="number"
+          id="tension"
+          name="tension"
+          min="16"
+          max="35"
+          placeholder="e.g., 24"
+        />
+      </div>
+
+      <button type="submit" class="btn-submit">Send Inquiry via WhatsApp</button>
+    </form>
+
+    <div class="form-note">
+      <strong>Note:</strong>
+      <ul>
+        <li>Racket drop-off will be at the provided pickup point only.</li>
+        <li>Gutting will be done within 24 hours of receiving the racket.</li>
+        <li>Rs. 50 extra for 4-knot stringing.</li>
+      </ul>
+    </div>
+  </main>
+
+  <script>
+    // Replace with your WhatsApp number including country code (e.g., "919876543210" for India).
+    // Do not include "+", spaces, or dashes.
+    const WHATSAPP_NUMBER = "917498140535";
+
+    const form = document.getElementById("guttingForm");
+    const pickupSelect = document.getElementById("pickup");
+    const otherPickupBox = document.getElementById("otherPickupBox");
+    const otherLocationInput = document.getElementById("otherLocation");
+    const pickupTimeInput = document.getElementById("pickupTime");
+    const dropTimeInput = document.getElementById("dropTime");
+
+    function parseLocalDateTime(value) {
+      if (!value) return null;
+      const [datePart, timePart] = value.split("T");
+      if (!datePart || !timePart) return null;
+      const [year, month, day] = datePart.split("-").map(Number);
+      const [hour, minute] = timePart.split(":").map(Number);
+      if ([year, month, day, hour, minute].some(Number.isNaN)) return null;
+      return new Date(year, month - 1, day, hour, minute);
+    }
+
+    function toDateTimeLocalString(date) {
+      const pad = (n) => String(n).padStart(2, "0");
+      return (
+        `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}` +
+        `T${pad(date.getHours())}:${pad(date.getMinutes())}`
+      );
+    }
+
+    function formatReadableDateTime(value) {
+      const date = parseLocalDateTime(value);
+      if (!date) return value;
+      return date.toLocaleString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true
+      });
+    }
+
+    function updateDropTimeFromPickup() {
+      const pickupDate = parseLocalDateTime(pickupTimeInput.value);
+      if (!pickupDate) {
+        dropTimeInput.min = "";
+        dropTimeInput.value = "";
+        return;
+      }
+      const dropDate = new Date(pickupDate.getTime());
+      dropDate.setHours(dropDate.getHours() + 24);
+      dropTimeInput.min = pickupTimeInput.value;
+      dropTimeInput.value = toDateTimeLocalString(dropDate);
+    }
+
+    pickupTimeInput.addEventListener("input", updateDropTimeFromPickup);
+    pickupTimeInput.addEventListener("change", updateDropTimeFromPickup);
+
+    const brandSelect = document.getElementById("brand");
+    const brandGroups = {
+      Yonex: {
+        container: document.getElementById("yonexGroup"),
+        select: document.getElementById("yonexGut")
+      },
+      Hundred: {
+        container: document.getElementById("hundredGroup"),
+        select: document.getElementById("hundredGut")
+      },
+      "Li-Ning": {
+        container: document.getElementById("liningGroup"),
+        select: document.getElementById("liningGut")
+      }
+    };
+
+    pickupSelect.addEventListener("change", () => {
+      const isOther = pickupSelect.value === "Other";
+      otherPickupBox.classList.toggle("hidden", !isOther);
+      if (!isOther) {
+        otherLocationInput.value = "";
+      }
+    });
+
+    brandSelect.addEventListener("change", () => {
+      const selectedBrand = brandSelect.value;
+
+      Object.entries(brandGroups).forEach(([brand, group]) => {
+        const isActive = brand === selectedBrand;
+        group.container.classList.toggle("hidden", !isActive);
+        group.select.required = isActive;
+        if (!isActive) {
+          group.select.selectedIndex = 0;
+        }
+      });
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      if (WHATSAPP_NUMBER.includes("X")) {
+        alert("Please configure your WhatsApp number in index.html before submitting.");
+        return;
+      }
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const pickup = pickupSelect.value;
+      const otherLocation = otherLocationInput.value.trim();
+      const pickupTime = pickupTimeInput.value;
+      const dropTime = dropTimeInput.value;
+      const brand = brandSelect.value;
+      const gutOption = brandGroups[brand]?.select.value || "";
+      const tension = document.getElementById("tension").value.trim();
+
+      const lines = [
+        "*Badminton Racket Gutting Request*",
+        `Name: ${name}`,
+        email ? `Email: ${email}` : null,
+        `Pickup Point: ${pickup}`,
+        pickup === "Other" && otherLocation ? `Location Details: ${otherLocation}` : null,
+        pickupTime ? `Racket Pickup Time: ${formatReadableDateTime(pickupTime)}` : null,
+        dropTime ? `Racket Drop Time: ${formatReadableDateTime(dropTime)}` : null,
+        `Gut Brand: ${brand}`,
+        `Gut Option: ${gutOption}`,
+        tension ? `Preferred Tension: ${tension} lbs` : null,
+        "",
+        "Note: Drop will be at the provided pickup point only."
+      ].filter((line) => line !== null);
+
+      const message = encodeURIComponent(lines.join("\n"));
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    });
+  </script>
 </body>
 </html>
